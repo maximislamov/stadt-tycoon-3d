@@ -7,6 +7,12 @@
 <style>body{font:13px/1.4 monospace;white-space:pre-wrap;margin:12px;background:#111;color:#ddd}</style>
 </head>
 <body>Tests laufen ...
-<script type="module" src="./tests.js"></script>
+<script type="module">
+import { runAll } from './tests.js';
+const only = new URLSearchParams(location.search).get('only');
+const res = runAll(only);
+document.body.textContent = res.lines.join('\n');
+document.title = res.summary;
+</script>
 </body>
 </html>
