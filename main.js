@@ -225,7 +225,6 @@ function resetGame() {
 if (persist && !storageOk) hud.dialog({ title: 'Speichern nicht möglich', body: '<p>Dein Browser erlaubt keinen lokalen Speicher (z. B. im privaten Modus). Du kannst trotzdem spielen, aber der Fortschritt geht beim Schließen verloren.</p>', buttons: [{ label: 'Verstanden', kind: 'primary' }] });
 if (corrupt) hud.dialog({ title: 'Spielstand beschädigt', body: `<p>Der gespeicherte Spielstand konnte nicht gelesen werden. Es wurde ein neues Spiel gestartet.</p><p class="note">${canSave ? 'Der alte Stand wurde als Sicherung aufbewahrt.' : 'Der alte Stand bleibt unverändert; dieses Spiel wird nicht gespeichert.'}</p>`, buttons: [{ label: 'Neues Spiel', kind: 'primary' }] });
 if (oldVersion && !corrupt) hud.dialog({ title: 'Neue Version', body: '<p>Das Spiel startet neu – Fortschritt ist jetzt langsamer und tiefer.</p><ul><li>Jeder Laden hat drei eigene Ausbau-Wege mit Boni</li><li>Mitarbeiter, Preise und Zufriedenheit</li><li>Rathaus-Projekte und Stadtfest</li></ul>', buttons: [{ label: 'Los geht’s', kind: 'primary', id: 'newVersionOk' }] });
-const hrs = s => String(Math.round(s / 360) / 10).replace('.', ',');
 if (loaded) {
   const away = Math.max(0, (Date.now() - loaded.lastSaved) / 1000);
   const earned = L.applyOffline(state, away);
@@ -235,7 +234,7 @@ function welcome(sec, earned) {
   const cap = L.offlineCap(state), eff = Math.round(L.offlineEfficiency(state) * 100);
   hud.dialog({
     title: 'Willkommen zurück!',
-    body: `<p>Du warst <b>${L.formatTime(sec)}</b> weg${sec > cap ? ` (gezählt: ${hrs(cap)} h)` : ''}. Deine Läden haben weiterverkauft:</p><p class="big">+${L.format(earned)} $</p><p class="note">Ohne dich verkaufen die Läden mit ${eff} % Tempo, höchstens ${hrs(cap)} Stunden lang. Die Sparkasse im Rathaus verbessert beides.</p>`,
+    body: `<p>Du warst <b>${L.formatTime(sec)}</b> weg${sec > cap ? ` (gezählt: ${L.formatTime(cap)})` : ''}. Deine Läden haben weiterverkauft:</p><p class="big">+${L.format(earned)} $</p><p class="note">Ohne dich verkaufen die Läden mit ${eff} % Tempo, höchstens ${L.formatTime(cap)} lang. Danach stehen sie still, bis du zurückkommst. Die Sparkasse im Rathaus erhöht das Tempo.</p>`,
     buttons: [{ label: 'Einsammeln', kind: 'primary', id: 'welcomeOk' }]
   });
 }

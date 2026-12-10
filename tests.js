@@ -43,7 +43,8 @@ function buildFree(s, i) { s.shops[i].built = true; s.shops[i].staff = 1; setTra
 // ---------------------------------------------------------------- API
 function testApi() {
   eq(L.SAVE_KEY, 'stadtTycoon3dSave_v2', 'SAVE_KEY');
-  eq(L.OFFLINE_CAP, 28800, 'OFFLINE_CAP');
+  eq(L.OFFLINE_CAP, 1800, 'OFFLINE_CAP');
+  eq(L.OFFLINE_CAP_MAX, 1800, 'OFFLINE_CAP_MAX');
   eq(L.TRACK_MAX, 100, 'TRACK_MAX');
   eq(L.PERK_STEP, 25, 'PERK_STEP');
   eq(L.MAX_STAFF, 5, 'MAX_STAFF');
@@ -305,9 +306,9 @@ function testProjects() {
   const sc = L.createState(); const cs = L.capacity(sc, 0); sc.projects.school = 2;
   ok(L.capacity(sc, 0) > cs, 'Berufsschule: schneller');
   const bk = L.createState();
-  ok(near(L.offlineEfficiency(bk), 0.3) && L.offlineCap(bk) === 8 * 3600, 'Sparkasse 0: 30 %, 8 h');
+  ok(near(L.offlineEfficiency(bk), 0.3) && L.offlineCap(bk) === 30 * 60, 'Sparkasse 0: 30 %, 30 min');
   bk.projects.bank = L.PROJECTS.find(p => p.id === 'bank').max;
-  ok(near(L.offlineEfficiency(bk), 0.8) && near(L.offlineCap(bk), 12 * 3600), 'Sparkasse max: 80 %, 12 h');
+  ok(near(L.offlineEfficiency(bk), 0.8) && near(L.offlineCap(bk), 30 * 60), 'Sparkasse max: 80 %, weiter 30 min');
   // Populationsfaktor mit Exponent < 1
   const p1 = L.createState(); const r1 = L.arrivalRate(p1, 0); p1.projects.bus = 10; p1.shops[0].happy = 0.75;
   ok(L.arrivalRate(p1, 0) / r1 < L.population(p1) / L.population(L.createState()), 'Einwohner wirken mit Exponent < 1');
@@ -479,11 +480,13 @@ function testOffline() {
   ok(near(m, ips * 100 * 0.3) && near(s.money, m) && near(s.lifetime, m), 'Offline 30 %');
   ok(s.shops[0].queue === 0 && s.shops[0].progress === 0 && s.shops[0].spawn === 0 && s.shops[0].tipCd === 0, 'Offline setzt queue/progress/spawn zurueck');
   const s2 = L.createState();
-  ok(near(L.applyOffline(s2, 1e9), L.incomePerSecond(s2) * L.OFFLINE_CAP * 0.3), 'Offline gekappt auf 8 h');
+  ok(near(L.applyOffline(s2, 1e9), L.incomePerSecond(s2) * L.OFFLINE_CAP * 0.3), 'Offline gekappt auf 30 min');
+  const s2b = L.createState(); const ips2 = L.incomePerSecond(s2b);
+  ok(near(L.applyOffline(s2b, 3 * 24 * 3600), ips2 * 30 * 60 * 0.3), 'Offline 3 Tage = 30 min');
   const s3 = L.createState(); s3.projects.bank = 5;
-  ok(near(L.applyOffline(s3, 1e9), L.incomePerSecond(s3) * 12 * 3600 * 0.8), 'Sparkasse max: 12 h, 80 %');
+  ok(near(L.applyOffline(s3, 1e9), L.incomePerSecond(s3) * 30 * 60 * 0.8), 'Sparkasse max: 30 min, 80 %');
   const s4 = L.createState(); s4.projects.bank = 2;
-  ok(near(L.applyOffline(s4, 3600), L.incomePerSecond(s4) * 3600 * L.offlineEfficiency(s4)) && L.offlineEfficiency(s4) > 0.3 && L.offlineEfficiency(s4) < 0.8, 'Sparkasse Zwischenstufe');
+  ok(near(L.applyOffline(s4, 1200), L.incomePerSecond(s4) * 1200 * L.offlineEfficiency(s4)) && L.offlineEfficiency(s4) > 0.3 && L.offlineEfficiency(s4) < 0.8, 'Sparkasse Zwischenstufe');
   ok(L.applyOffline(L.createState(), -5) === 0 && L.applyOffline(L.createState(), NaN) === 0 && L.applyOffline(L.createState(), Infinity) === 0, 'Offline ungueltige Sekunden 0');
   const f = L.createState(); f.money = 1e9; const before = L.incomePerSecond(f); L.startFest(f);
   const during = L.incomePerSecond(f); const got = L.applyOffline(f, 100);

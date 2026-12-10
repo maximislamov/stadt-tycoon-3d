@@ -47,7 +47,6 @@ export function createHud(G) {
   const plus = f => '+' + Math.round((f - 1) * 100) + '\u00a0%';
   const clock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const later = s => (s >= 60 ? Math.ceil(s / 60) + ' min' : Math.ceil(s) + ' s');
-  const hours = s => dec(s / 3600, 1) + ' h';
   function pair(a, b, d) {
     if (a >= 1000) return [L.format(a), L.format(b)];
     if (d == null) d = a >= 100 ? 0 : a >= 10 ? 1 : 2;
@@ -424,8 +423,8 @@ export function createHud(G) {
   const bankEff = v => pct(Math.min(L.OFFLINE_EFFICIENCY_MAX, v));
   function projectText(st, P) {
     const lv = L.projectLevel(st, P.id), done = lv >= P.max, pv = L.projectPreview(st, P.id);
-    if (P.id === 'bank') return done ? [`Offline ${bankEff(pv.before)} · ${hours(bankCap(lv))}`, 'voll ausgebaut']
-      : [`Offline ${bankEff(pv.before)} → ${bankEff(pv.after)}`, `Grenze ${hours(bankCap(lv))} → ${hours(bankCap(lv + 1))} · Stufe ${lv + 1}`];
+    if (P.id === 'bank') return done ? [`Offline ${bankEff(pv.before)} · max. ${L.formatTime(bankCap(lv))}`, 'voll ausgebaut']
+      : [`Offline ${bankEff(pv.before)} → ${bankEff(pv.after)}`, `max. ${L.formatTime(bankCap(lv))} · Stufe ${lv + 1}`];
     if (P.id === 'park') { const a = Math.round(pv.before * 100), b = Math.round(Math.min(1, pv.after) * 100); return done ? [`Zufriedenheit ${a}\u00a0%`, 'voll ausgebaut'] : [`Zufriedenheit ${a} → ${b}\u00a0%`, `Grundwert · Stufe ${lv + 1}`]; }
     return done ? [`${PLABEL[P.id]} ${plus(pv.before)}`, 'voll ausgebaut'] : [`${PLABEL[P.id]} ${plus(pv.before)} → ${plus(pv.after)}`, `Stufe ${lv + 1}`];
   }

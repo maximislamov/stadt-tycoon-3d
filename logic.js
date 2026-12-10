@@ -1,8 +1,8 @@
 // Stadt Tycoon 3D - Spiellogik (rein, ohne DOM). Version 2: Upgrade-Wege, Preise, Zufriedenheit, Projekte, Stadtfest.
 export const SAVE_KEY = 'stadtTycoon3dSave_v2';
 export const SAVE_VERSION = 2;
-export const OFFLINE_CAP = 8 * 3600;          // Basis-Grenze (ohne Sparkasse)
-export const OFFLINE_CAP_MAX = 12 * 3600;     // mit voll ausgebauter Sparkasse
+export const OFFLINE_CAP = 30 * 60;           // Offline-Grenze: höchstens 30 min
+export const OFFLINE_CAP_MAX = 30 * 60;       // gilt auch mit Sparkasse
 export const OFFLINE_EFFICIENCY = 0.3;        // Basis-Effizienz (ohne Sparkasse)
 export const OFFLINE_EFFICIENCY_MAX = 0.8;
 export const MAX_STAFF = 5;

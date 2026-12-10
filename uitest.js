@@ -584,7 +584,7 @@ async function testOffline() {
     ok(/\+/.test(F.q('#modalBody .big')?.textContent || ''), `Offline ${label}: Betrag angezeigt ` + (F.q('#modalBody .big')?.textContent || ''));
     const m = F.g.state.money;
     ok(expect > 0 && m >= expect * 0.999 && m <= expect * 1.03, `Offline ${label}: Verdienst ≈ Einnahmen × Zeit × Effizienz (${L.format(m)} / ${L.format(expect)})`);
-    if (hours * 3600 > L.offlineCap(ref)) ok(/gezählt: 12 h/.test(body), `Offline ${label}: Obergrenze 12 h genannt`);
+    if (hours * 3600 > L.offlineCap(ref)) ok(/gezählt: 30 min/.test(body), `Offline ${label}: Obergrenze 30 min genannt`);
     w?.click();
     ok(F.$('modal').hidden, `Offline ${label}: Dialog schließt`);
     close(F);

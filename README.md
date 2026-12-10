@@ -33,7 +33,7 @@ Der Server liefert nur die Spieldateien aus (feste Liste, nur GET/HEAD).
 - **Rathaus-Projekte** für die ganze Stadt: Stadtwerbung (mehr Kunden), Buslinie (mehr Einwohner), Stadtpark (zufriedenere Kunden), Berufsschule (schnellere Mitarbeiter), Sparkasse (mehr Offline-Verdienst).
 - **Stadtfest**: kostet etwa 30 s Einnahmen, 90 s lang doppelt so viele Kunden, Festpreise und niemand ärgert sich; danach 20 min Pause.
 - **Stadtteile** (Altstadt, Marktviertel, Neustadt, Hafen-City): Freischalten braucht mehrere **Bedingungen** – alle Läden im vorigen Stadtteil gebaut, Mindeststufe, Einwohner, teils Rathaus-Projekte und Geld. Die Stadtteil-Karte zeigt die Checkliste; offene Punkte antippen führt hin.
-- **Offline-Verdienst**: Während du weg bist, verkaufen deine Läden mit **30 %** Tempo weiter, höchstens **8 Stunden**; mit voll ausgebauter Sparkasse bis **80 %** und **12 Stunden**.
+- **Offline-Verdienst**: Während du weg bist, verkaufen deine Läden mit **30 %** Tempo weiter, höchstens **30 Minuten** lang, danach stehen sie still, bis du zurückkommst. Die Sparkasse erhöht das Tempo bis **80 %**, die 30 Minuten bleiben.
 
 Das Spiel speichert automatisch alle 5 Sekunden (Spielstand-Version 2). Ein Spielstand der alten Version wird nicht übernommen: Es erscheint der Hinweis „Neue Version“, der alte Stand bleibt unangetastet gespeichert. Ein beschädigter Stand wird als Sicherung aufbewahrt. Ist das Spiel in mehreren Tabs offen, spielt nur einer; die anderen pausieren („Hier weiterspielen“ übernimmt).
 
